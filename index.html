@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time Remaining - Today & 2025</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>⏳ Time Remaining (Bangladesh)</h1>
+    <div class="time-box">
+      <p><strong>Hours Remaining Today:</strong> <span id="hours-today">--</span></p>
+      <p><strong>Minutes Remaining Today:</strong> <span id="minutes-today">--</span></p>
+      <p><strong>Seconds Remaining Today:</strong> <span id="seconds-today">--</span></p>
+      <hr />
+      <p><strong>Hours Remaining in 2025:</strong> <span id="hours-year">--</span></p>
+    </div>
+
+    <a href="next.html" class="next-btn">Next ➡️</a>
+  </div>
+
+  <script>
+    function updateTime() {
+      const now = new Date();
+      const bdTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
+
+      // End of today
+      const endOfDay = new Date(bdTime);
+      endOfDay.setHours(23, 59, 59, 999);
+
+      // End of year
+      const endOfYear = new Date(`Dec 31, ${bdTime.getFullYear()} 23:59:59 GMT+0600`);
+
+      const diffToday = endOfDay - bdTime;
+      const diffYear = endOfYear - bdTime;
+
+      const hoursToday = Math.floor(diffToday / (1000 * 60 * 60));
+      const minutesToday = Math.floor((diffToday % (1000 * 60 * 60)) / (1000 * 60));
+      const secondsToday = Math.floor((diffToday % (1000 * 60)) / 1000);
+      const hoursYear = Math.floor(diffYear / (1000 * 60 * 60));
+
+      document.getElementById("hours-today").textContent = hoursToday;
+      document.getElementById("minutes-today").textContent = minutesToday;
+      document.getElementById("seconds-today").textContent = secondsToday;
+      document.getElementById("hours-year").textContent = hoursYear;
+    }
+
+    setInterval(updateTime, 1000);
+    updateTime();
+  </script>
+</body>
+</html>

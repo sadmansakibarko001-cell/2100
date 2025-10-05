@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future Hours Remaining</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🗓 Hours Remaining Until Each Year</h1>
+    <div class="time-box" id="future-list"></div>
+
+    <a href="index.html" class="next-btn">⬅️ Back</a>
+  </div>
+
+  <script>
+    const list = document.getElementById("future-list");
+    const now = new Date();
+    const bdTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Dhaka" }));
+    const currentYear = bdTime.getFullYear();
+
+    for (let year = currentYear + 1; year <= 2100; year++) {
+      const endOfYear = new Date(`Jan 1, ${year} 00:00:00 GMT+0600`);
+      const diff = endOfYear - bdTime;
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+
+      const p = document.createElement("p");
+      p.innerHTML = `<strong>Hours remaining till ${year}:</strong> ${hours}`;
+      list.appendChild(p);
+    }
+  </script>
+</body>
+</html>
